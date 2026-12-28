@@ -1,0 +1,17 @@
+Printed witnesses and 16-gate control PASS
+10 split 1 1 size 20 depth 8 patterns 132 inputs 1024 and dual PASS
+11 split 1 2 size 23 depth 10 patterns 162 inputs 2048 and dual PASS
+12 split 2 2 size 26 depth 10 patterns 194 inputs 4096 and dual PASS
+13 split 2 3 size 29 depth 12 patterns 216 inputs 8192 and dual PASS
+13 split 2 4 size 30 depth 13 patterns 121 inputs 8192 and dual PASS
+14 split 3 3 size 32 depth 12 patterns 236 inputs 16384 and dual PASS
+14 split 2 5 size 33 depth 14 patterns 121 inputs 16384 and dual PASS
+15 split 3 4 size 36 depth 15 patterns 246 inputs 32768 and dual PASS
+16 split 2 6 size 39 depth 14 patterns 237 inputs 65536 and dual PASS
+17 split 1 7 size 42 depth 15 patterns 392 inputs 131072 and dual PASS
+18 split 1 8 size 45 depth 15 patterns 392 inputs 262144 and dual PASS
+19 split 1 8 size 48 depth 18 patterns 666 inputs 524288 and dual PASS
+20 split 1 9 size 51 depth 20 patterns 666 inputs 1048576 and dual PASS
+21 split 1 9 size 54 depth 18 patterns 1077 inputs 2097152 and dual PASS
+22 split 1 10 size 57 depth 18 patterns 1077 inputs 4194304 and dual PASS
+Total 8412160 forward and 8412160 dual. PASS

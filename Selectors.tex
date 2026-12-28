@@ -1,0 +1,229 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.93in,top=0.88in,bottom=0.94in,headheight=16pt]{geometry}
+\usepackage{amsmath,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{sea}{HTML}{006860}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Selecting five of fourteen in 32 comparators},pdfauthor={MrBentheBuilder}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}COMPARATOR NETWORKS}
+\fancyhead[R]{\small\sffamily\color{ink}Unordered selection}
+\fancyfoot[L]{\small\sffamily\color{ink}Research note\quad / \quad 28 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\newcommand{\sect}[1]{\par\vspace{5pt}{\color{ink}\Large\sffamily\bfseries #1}\par}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\sffamily\bfseries #1}\par}
+\newcommand{\leadword}[1]{{\color{ink}\bfseries #1}}
+\newcommand{\done}{\hfill\rule{5pt}{5pt}}
+\newcommand{\note}[1]{{\small #1\par}}
+\raggedbottom
+\begin{document}
+{\color{ink}\sffamily\bfseries\fontsize{23}{26}\selectfont Selecting five of fourteen in 32 comparators\par}
+{\large\color{sea}A sharp bound for selectors that reduce the pair minima separately\par}
+{\sffamily MrBentheBuilder, Independent Researcher\par}
+\vspace{2pt}
+\leadword{Abstract.} A depth-12 construction attains Oliveira's lower bound for selecting five of fourteen inputs. A separate argument bounds the cost of pairing all available inputs and selecting the two largest pair minima in isolation. For 13 through 22 inputs this restricted optimum is $3n-9$. The last three constructions give unrestricted upper bounds of 51, 54 and 57 comparators on 20, 21 and 22 inputs. The proof uses an exhaustive nine-wire calculation and a symmetry at the first comparison of two fresh inputs.
+
+\sect{1\quad An exact size for fourteen inputs}
+Write $U_t(n)$ for the least number of compare-exchange gates placing the $t$ largest values on a fixed set of $t$ outputs in any order [1, Definition 6]. There are $n$ wires, no copies and no extra inputs. In the lists, $i{:}j$ with $0\le i<j<n$ sends the minimum to $i$ and the maximum to $j$. The targets are the last $t$ wires. In proofs either orientation is convenient. One can exchange the names of the two outgoing wires and carry the permutation forward. With increasing gates, a sorted input stays fixed, forcing the last $t$ positions [2, Lemma 2.2].
+
+\leadword{Theorem 1.} $U_5(14)=U_9(14)=32$. The following rows are parallel layers.
+\begin{verbatim}
+  0:3  1:10  2:11  6:7  8:12  9:13
+  1:2  8:9   3:10  12:13
+  0:2  6:9
+  0:1  6:8
+  1:9  2:8
+  5:9  4:8
+  7:8  9:11  4:5
+  10:11  8:13
+  7:10   8:9
+  7:12   3:8   9:10
+  8:12   5:9
+  8:9    5:12
+\end{verbatim}
+\leadword{Proof.} Oliveira [1, Corollary 2 and Theorem 4] gives
+\[
+ U_5(14)\ \ge\ 3+\min\{U_5(13),U_4(13)\}\ =\ 3+29=32 .
+\]
+The displayed gates send all $\binom{14}{5}=2{,}002$ weight-five words to ones exactly on wires 9 through 13. The accompanying checker also tests all $16{,}384$ binary inputs. Thresholding commutes with each comparator. Any strict inversion between a selected and an unselected output would persist at a separating threshold. By monotonicity and preservation of weight, testing weight $t$ suffices for all weights, including ties in the original ordered data. Reflecting the wires and reversing value order proves duality. \done
+
+Oliveira's Table 1 gives the interval $[32,33]$. The size-32 network for \emph{four} of fourteen in Appendix A serves a different target. Depth 12 improves an earlier depth-16 witness in this project. No depth optimum is asserted.
+\newpage
+\sect{2\quad The cost of isolating the pair minima}
+Set $r=\lfloor n/2\rfloor$, $f=n-2r$ and $w=r+f+2$. Let $P(n)$ minimize size over the following three stages. Independent operations may commute.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item Compare $r$ disjoint pairs, leaving $f$ unpaired inputs.
+\item On the $r$ minima alone, select the two largest onto fixed wires $p,q$ in either order. Permanently set aside the other minima.
+\item Finish on $p,q$, the $r$ pair maxima and the optional singleton $s$. All five target wires must be among these $w$ wires.
+\end{enumerate}
+The isolation in stage 2 matters. A full first layer alone does not imply membership. Yao's recursion for selecting three uses a related reduction retaining one pair minimum [2, \S3].
+
+\leadword{Theorem 2.} For $13\le n\le26$, $P(n)\ge3n-9$, with equality for $13\le n\le22$. Also $P(n)\ge3n-10$ for every $n\ge13$.
+
+The prefix costs at least $r+U_2(r)=3r-4$ by the classical two-largest bound [2, \S1]. Since $n=r+w-2$, a suffix bound of $3w-11$ gives $3n-9$. Throughout, an input of weight five is identified with its set of occupied wires.
+
+\sub{Exactly which words reach the suffix?}
+At most two pairs are doubled, so all five ones survive. Color a pair maximum A if a lone one on its pair's minimum reaches $p$ in stage 2, and B if it reaches $q$. Let $A,B$ be these two sets and $S$ the set of unpaired inputs. Exactly two families of five-sets are forbidden.
+\[
+ E_p=\{\{p\}\cup T:T\in\tbinom{B\cup S}{4}\},\qquad
+ E_q=\{\{q\}\cup T:T\in\tbinom{A\cup S}{4}\}.
+\]
+Indeed, with neither special wire occupied, realize the required ordinary bits by single ones. With just $p$ occupied, a doubled A pair is necessary and suffices, and likewise for $q$. With both occupied, at least two of the other three ones are paired maxima since $|S|\le1$. Double any two such pairs. This proves both directions.
+
+Prove the suffix bound for \emph{every} abstract partition with $|S|\le1$, even if no selector induces it. A successful suffix has one common output on all allowed words. If only $E_p$ needs to be avoided, compare $p$ to an A wire, sending the smaller to $p$. If A is empty use $q$ instead. Apply the symmetric rule for $E_q$. If either color is empty, at most one family is nonempty.
+
+\sub{The starting case $w=9$}
+If one family is empty, one extra comparison gives an unrestricted selector. As $U_5(9)=17$, the suffix costs at least 16. Otherwise both colors require at least $4-|S|$ members. Thus $|S|=1$ and $|A|=|B|=3$. The two exceptions meet only in $s$ and cover the nine positions. Up to permutation they are masks 31 and 481, with bit zero shared. Section 4 excludes 15 gates for the other 124 words. In either case the bound is $16=3w-11$.
+\newpage
+\sect{3\quad Deletion with a fresh comparison}
+\sub{Finding a path}
+Suppose $w\ge10$ and both exceptional families are nonempty. On any set of at most four positions, all zeros and all ones each extend to an allowed input. For $w\ge11$, five ordinary or singleton positions remain outside the set even after avoiding $p,q$. To extend ones, avoid both special positions if neither was prescribed, and include both otherwise. For $w=10$ the possible splits up to symmetry are $4+4$ without a singleton and $3+4$ with one. They exclude two and six words respectively. Either prescription has at least six completions. In the six-exclusion case the excluded words have neither a common one nor a common zero, so cannot exhaust the completions.
+
+Take the first comparison to reuse a wire. Without reuse, every output could vary by the preceding observation. One operand is the low or high output of a gate on two fresh inputs. Follow that same extreme through the reuse. Its outgoing wire depends so far on at most four inputs, so must be touched again. Thus \emph{both} fresh inputs have a path of at least three gates, following minima throughout or maxima throughout. In the maximum case choose a starting input other than $s$. This is the first-reuse argument of [1, Theorem 10] with the pair retained.
+
+\sub{Induction for $10\le w\le15$}
+For $9\le k\le14$ use $U_4(k),U_5(k)\ge3k-10$ from [1, \S4, Theorem 4], [2], duality and Theorem 1. Corollary 2 of [1] then gives $U_5(15)\ge35$. If one exceptional family is empty, a single repair and $U_5(w)$ suffice. Otherwise fix the chosen input to zero on a minimum path or one on a maximum path. Splice the other operand past each gate on the path [1, Lemma 9]. The constant ends on an output of the common word with that value. The residual weight is five or four respectively.
+
+\leadword{Minimum.} Removing an ordinary wire or $s$ leaves the same promise with that position removed. Induction costs $3(w-1)-11$. Fixing $p=0$ leaves only $E_q$, repaired using B. Interchange the colors for $q=0$.
+
+\leadword{Ordinary maximum.} Setting an A wire to one kills $E_p$. Repair any remaining $E_q$ with $q$ and a B wire. The B case is symmetric.
+
+\leadword{Special maximum.} Suppose $p=1$. Its fresh partner $z$ matters because $p$ itself disappears. Swapping the two input bits leaves the state after their gate unchanged. For $x\in E_p$ with $z=0$, the swap makes both specials zero if $z\ne q$. If $z=q$, the four other ones include a B wire, so the swapped word is allowed as well. Thus these words already succeed. Any remaining bad residual word has $z=1$ and $q=0$. If $z=q$ none exist. Otherwise one comparison on $z,q$ sending the smaller to $z$ avoids all of them. The case $q=1$ is symmetric.
+
+In each repaired case the residual length is at least $U_t(w-1)-1\ge3(w-1)-11$ for $t=5$ or 4. Restoring at least three deleted gates proves the claim. The exchange uses the original fresh gate. No path is deleted after adding a repair. For $w\ge16$ the identical induction with [1, Corollary 5], $U_t(k)\ge3k-11$ for $t\in\{4,5\}$ and $k\ge2t$, gives $3w-12$ and hence $3n-10$. Section 5 gives equality in the stronger bound for $13\le n\le22$. \done
+\newpage
+\sect{4\quad A finite proof on nine wires}
+\leadword{Lemma.} The 124 weight-five masks on nine wires other than 31 and 481 require exactly 16 gates to reach a common word.
+
+\leadword{Proof by enumeration.} Use a state $F$ consisting of all distinct images of the required words. A common output means $|F|=1$. For a nonempty state put
+\[
+ d(F)=\dim_{\mathbf F_2}\operatorname{span}\{x+x_0:x\in F\},\qquad x_0\in F .
+\]
+A gate on $i,j$ changes a word by zero or by $e_i+e_j$. Each old difference therefore lies in the span of the new differences and this one vector. Thus $d(F)$ drops by at most one per gate and vanishes exactly at a singleton.
+
+The breadth-first program \texttt{frontier.rs} begins with the full specified family. At each step it tries all $9\cdot8=72$ directed comparisons, including ineffective ones. It discards a successor only if its rank exceeds the remaining budget or its full list of masks, after a permutation, is already stored in that layer. Every permutation permits the same future computations by relabeling. The sorting heuristic need not find every symmetry. Full equality resolves hash collisions. The program never merges different layers. A successful shorter computation could be padded, since one word remains one word.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Gates used & 0 & 1 & 2 & 3 & 4 & 5 & 6\\
+States at budget 15 &1&3&17&72&289&1,090&3,991\\
+\midrule
+Gates used &7&8&9&10&11&12&13\\
+States at budget 15 &13,259&19,623&6,164&306&9&1&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+All 72 children of the last state at step 12 fail the rank test. Budget 16 instead reaches a singleton. A direct positive control, in execution order, is
+\begin{verbatim}
+  0:1 0:2 1:2 3:4 0:3 3:5 2:5 6:7
+  1:6 1:3 4:6 3:4 2:4 2:7 2:3 3:8
+\end{verbatim}
+Exactly 125 of 126 five-sets reach wires 4 through 8. Only mask 31 fails. \done
+
+\sub{An independent search}
+The depth-first checker \texttt{check\_nine.cpp} instead joins two coordinates when some pair of current words differ exactly there. Future comparisons must connect those coordinates, since each future component preserves its sum. A spanning forest therefore bounds the remaining cost below. Each image also has at most two preimages per gate, so $|F|\le2^b$ is necessary with budget $b$.
+
+Reversing a gate permutes its outputs. A pair missing either mixed pattern acts as fixed wiring. The search skips such pairs and caches the entire permuted family in 126 bits. A previous visit with at least as much budget dominates. Revisiting an active ancestor up to permutation would form a removable cycle in a shortest solution. This run also rejects 15 gates (31,315 stored keys on the tested build) and accepts 16. Its successful trace prints in reverse. For related image-set search methods see [2, \S6].
+\newpage
+\sect{5\quad Constructions through 22 inputs}
+For each nonempty color group of $k$ minima, recursively compute its winner and, if available, runner-up. Compare the two child winners and take the maximum of the losing winner and all available child runners-up. This costs $2k-3$ gates for $k\ge2$ by induction. A singleton supplies just its own winner. Compare each available group runner-up to the \emph{opposite} group's winner, keeping the larger. The global largest survives on its own side, and the second largest survives on the other. A lone one stays on its own side. The isolated stage thus uses $2r-4$ gates, including the singleton-group case.
+
+The table gives gate counts and the depths obtained by placing each comparator in the earliest layer following the preceding gates on both wires. The first five rows use $r=n-8$, with more unpaired inputs than the class permits. The remaining rows have $r=\lfloor n/2\rfloor$. All rows are verified directly.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrl@{}}
+\toprule
+Inputs & Pairs & A+B & Suffix wires & Gates & Depth & Attained minimum\\
+\midrule
+10&2&1+1&10&20&8&Unrestricted [1]\\
+11&3&1+2&10&23&10&Unrestricted [1]\\
+12&4&2+2&10&26&10&Unrestricted [1]\\
+13&5&2+3&10&29&12&Unrestricted [1]\\
+14&6&3+3&10&32&12&Unrestricted, Theorem 1\\
+\midrule
+13&6&2+4&9&30&13&Restricted\\
+14&7&2+5&9&33&14&Restricted\\
+15&7&3+4&10&36&15&Restricted\\
+16&8&2+6&10&39&14&Restricted\\
+17&8&1+7&11&42&15&Restricted\\
+18&9&1+8&11&45&15&Restricted\\
+19&9&1+8&12&48&18&Restricted\\
+20&10&1+9&12&51&20&Restricted\\
+21&10&1+9&13&54&18&Restricted\\
+22&11&1+10&13&57&18&Restricted\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{Reusing a smaller selector}
+Take the 29-gate, 13-input row and delete its first comparison $0{:}3$. The resulting 28 gates fail on just 18 of the $\binom{13}{5}=1{,}287$ words. Every failure has bit 0 set and bits 2 and 3 clear. In the finishing stage set $p=0$, $q=2$, $A=\{3\}$, and put all remaining paired maxima in B. With the singleton, if present, $|B\cup S|=10$. All 18 failures lie in $E_p$ and $E_q$ is empty. This proves correctness on all $1{,}077$ reachable words. Adding $3r-4$ gives 54 and 57.
+
+Oliveira [1, \S8] reports $3n-9$ through 19. These constructions supply that size at 20 through 22, also for their duals. They imply no unrestricted equalities there. In particular, $35\le U_5(15)\le36$ remains undecided by this work.
+\newpage
+\sect{6\quad A bound for larger inputs}
+\leadword{Theorem 3.} For integers $h\ge3$ and $n\ge 6\cdot2^h$,
+\[
+                    P(n)\ \ge\ 3n-12+h .
+\]
+In particular, $P(n)\ge3n-9$ for $n\ge48$, and $P(n)\ge3n-8$ for $n\ge96$.
+
+\leadword{Proof.} Apply the first-exhaustion argument of [3, \S2] to just the $r$ ordinary paired maxima entering the suffix. Every five-set of these inputs is allowed. Mark these origins by tokens and follow each token along the maximum exit whenever its wire is used. Token groups merge and never split. A one at an origin forces its token's current wire to one. All terminal groups must therefore lie on the five target wires.
+
+Put $M=2^{h-1}$, so $r\ge6M$. Before the first time a token reaches $h$ comparisons, each group has at most $M$ tokens by binary branching. Such a time must occur since $5M<r$. Just before that gate there are at least six groups. If five groups avoid its two wires, choose one origin from each of five avoiding groups. No two chosen paths have met, since they would then have merged. The five ones follow those paths and the gate sees two zeros.
+
+Otherwise exactly six groups exist, both operands carry tokens and every group has size $M$. A group of $2^j$ tokens with each path of length at most $j$ is the pure maximum of its origins. Indeed for $j=0$ it is untouched, and equality forces both immediate predecessors to have $2^{j-1}$ tokens under limit $j-1$. Thus the gate sees only the $2M$ feeding origins. Five ones outside suffice again.
+
+Conversely, choosing any five ordinary origins including a feeder makes the high output one. It must be touched again, giving an ordinary maximum path of length at least $h+1$. Fix its origin to one. At most one exceptional family survives, repairable as in Section 2 even with an empty color. By [1, Corollary 5] or [2, Theorem A], the full cost is at least
+\[
+ (3r-4)+(h+1)+U_4(w-1)-1
+ \ \ge\ (3r-4)+h+3(w-1)-11=3n-12+h .
+\]
+This applies Yao's maximum-path deletion, as given in [2, Lemma 5.6] to a promised slice. \done
+
+\sub{What would close the intervening range?}
+If $U_4(k)\ge3k-10$ for every $15\le k\le25$, then [1, Corollary 2] propagates the corresponding $U_5$ lower bound through 26. Section 3 then works up to $w=26$, covering $27\le n\le47$. Combined with Theorem 3 this would yield $P(n)\ge3n-9$ for every $n\ge13$. The repository [4] claims the stronger top-four premise for all $k\ge6$. Its fifteen finite obstructions were independently checked here. The full Lean development was not replayed. The implication is conditional. Theorems 1 to 3 are independent of [4].
+\newpage
+\sect{7\quad Data and independent checks}
+\sub{Twenty inputs, 51 comparisons}
+The list is sequential. Line breaks here and below are for readability.
+\begin{verbatim}
+  0:2   1:3   4:12  5:13  6:14  7:15  8:16  9:17  10:18
+  11:19 1:4   5:6   4:6   1:5   4:5   7:8   10:11 9:11
+  9:10  8:11  7:10  8:10  6:11  5:10  6:10  0:10  13:17
+  12:18 3:15  2:11  12:13 17:18 13:17 2:10  3:19  2:3
+  17:19 10:12 12:15 15:18 12:17 3:13  11:19 15:17 13:14
+  14:17 11:14 11:13 13:15 15:16 14:15
+\end{verbatim}
+\sub{The common 28-comparison suffix for 21 and 22}
+\begin{verbatim}
+  1:10 6:7  8:11 9:12 0:1   8:9   6:9
+  6:8  0:9  1:8  5:9  3:10  4:8   7:8
+  11:12 2:9 9:10 4:5  7:9   7:11  8:12
+  2:8  2:3  3:11 8:9  5:8   3:8   5:11
+\end{verbatim}
+\sub{Reproduction}
+The supplement contains \texttt{networks.txt} with all 15 lists, a builder, an independent verifier and two nine-wire searches. From its root, with Python 3.10 or later, Rust and a C++17 compiler, run
+\begin{verbatim}
+  python3 verify.py
+  rustc -O frontier.rs -o frontier
+  ./frontier 15 16
+  g++ -O3 -std=c++17 check_nine.cpp -o check_nine
+  ./check_nine
+\end{verbatim}
+The verifier checks all $8{,}412{,}160$ network-input pairs and as many reflected dual tests. The 32-gate, 14-input sequential list differs from Section 1 by commuting disjoint gates. The verification also inspects the directed stages before wire relabeling. The original 13 networks were reported to come from AI-assisted simulated annealing. That history was not independently verified. AI tools assisted the extension, proof repair, writing, search and three separate computational and mathematical reviews. These reviews do not constitute human peer review. The external lower-bound certificates in [1,2] were not regenerated. No priority claim is made.
+
+\sub{References}
+\small
+[1] M.~V.~Silva Oliveira. \href{https://arxiv.org/abs/2612.27521v1}{A three-comparator step for selection networks and the optimality of the median networks on 10, 11 and 12 inputs}. arXiv:2612.27521v1, 16 December 2026. \href{https://github.com/mvsoliveira/SNpy/tree/275c4b33d90dfdc3b91741664859dffbc4e4d253/selection-paper}{SNpy, commit 275c4b3}.
+
+[2] T.~S.~Tomar. \href{https://doi.org/10.5281/zenodo.23801189}{Exact sizes of networks that select the three or four largest of $n$ elements}. Zenodo, version 2, 30 October 2026. DOI 10.5281/zenodo.23801189.
+
+[3] dIHlHIb. \href{https://github.com/dIHlHIb/selection-networks/blob/99d5090ae3c6385ebd238767b9bd7334a9e0adb2/paper.tex}{The optimal extreme path length in a selection network}. 24 December 2026. GitHub, commit 99d5090.
+
+[4] SiliconRaven. \href{https://github.com/SiliconRaven/top-k-networks/tree/305a6eb98a9571ee44e6eddb5c26d8996b05fc14}{Top-K Selection Networks}. GitHub, commit 305a6eb, accessed 28 December 2026. See \texttt{Audit.lean} and the finite obstructions in the accompanying paper.
+\end{document}

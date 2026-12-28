@@ -1,0 +1,33 @@
+budget=15 inputs=124 rank=8
+gates= 1 tried=        72 rank_pruned=         0 unique=        3
+gates= 2 tried=       216 rank_pruned=         0 unique=       17
+gates= 3 tried=      1224 rank_pruned=         0 unique=       72
+gates= 4 tried=      5184 rank_pruned=         0 unique=      289
+gates= 5 tried=     20808 rank_pruned=         0 unique=     1090
+gates= 6 tried=     78480 rank_pruned=         0 unique=     3991
+gates= 7 tried=    287352 rank_pruned=         0 unique=    13259
+gates= 8 tried=    954648 rank_pruned=    438718 unique=    19623
+gates= 9 tried=   1412856 rank_pruned=   1141258 unique=     6164
+gates=10 tried=    443808 rank_pruned=    411580 unique=      306
+gates=11 tried=     22032 rank_pruned=     20750 unique=        9
+gates=12 tried=       648 rank_pruned=       622 unique=        1
+gates=13 tried=        72 rank_pruned=        72 unique=        0
+solution=false
+budget=16 inputs=124 rank=8
+gates= 1 tried=        72 rank_pruned=         0 unique=        3
+gates= 2 tried=       216 rank_pruned=         0 unique=       17
+gates= 3 tried=      1224 rank_pruned=         0 unique=       72
+gates= 4 tried=      5184 rank_pruned=         0 unique=      289
+gates= 5 tried=     20808 rank_pruned=         0 unique=     1090
+gates= 6 tried=     78480 rank_pruned=         0 unique=     3991
+gates= 7 tried=    287352 rank_pruned=         0 unique=    13259
+gates= 8 tried=    954648 rank_pruned=         0 unique=    36641
+gates= 9 tried=   2638152 rank_pruned=    895384 unique=    48691
+gates=10 tried=   3505752 rank_pruned=   2540236 unique=    15006
+gates=11 tried=   1080432 rank_pruned=    961132 unique=      789
+gates=12 tried=     56808 rank_pruned=     51458 unique=       62
+gates=13 tried=      4464 rank_pruned=      3846 unique=       15
+gates=14 tried=      1080 rank_pruned=       972 unique=        6
+gates=15 tried=       432 rank_pruned=       404 unique=        1
+gates=16 tried=        72 rank_pruned=        70 unique=        1
+solution=true
